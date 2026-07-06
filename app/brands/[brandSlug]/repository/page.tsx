@@ -50,7 +50,7 @@ interface RepositoryChunk {
 
 export default function RepositoryPage() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [view, setView] = useState<ViewType>("all");
   const [chunks, setChunks] = useState<RepositoryChunk[]>([]);
   const [selectedChunk, setSelectedChunk] = useState<RepositoryChunk | null>(null);

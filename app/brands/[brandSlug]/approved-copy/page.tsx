@@ -28,7 +28,7 @@ interface ApprovedCopy {
 
 export default function ApprovedCopyPage() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [copies, setCopies] = useState<ApprovedCopy[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");

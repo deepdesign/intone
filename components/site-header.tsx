@@ -39,7 +39,7 @@ export function SiteHeader() {
   const [currentBrand, setCurrentBrand] = React.useState<Brand | null>(null);
   const [loadingBrand, setLoadingBrand] = React.useState(false);
   
-  const urlBrandId = params?.brandId as string | undefined;
+  const urlBrandId = params?.brandSlug as string | undefined;
   // Get stored brand from localStorage if no brandId in URL (e.g., on Dashboard)
   const [storedBrandId, setStoredBrandId] = React.useState<string | null>(null);
   

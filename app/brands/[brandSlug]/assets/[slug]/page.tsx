@@ -30,7 +30,7 @@ interface Snippet {
 export default function SnippetPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const slug = params.slug as string;
   const [snippet, setSnippet] = useState<Snippet | null>(null);
   const [snippets, setSnippets] = useState<Snippet[]>([]);

@@ -32,7 +32,7 @@ const STORAGE_KEY_PREFIX = "editor-panel-";
 
 export function EditorPanel() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const storageKey = `${STORAGE_KEY_PREFIX}${brandId}`;
 
   // Initialize state from localStorage if available

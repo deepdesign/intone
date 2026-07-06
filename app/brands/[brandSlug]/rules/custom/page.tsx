@@ -24,7 +24,7 @@ interface CustomRule {
 
 export default function CustomRulesPage() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [rules, setRules] = useState<CustomRule[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);

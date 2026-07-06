@@ -4,19 +4,17 @@
 
 import { getRuleNavForCategory } from "@/lib/rules/navigation";
 import { NavLink } from "./nav-link";
-import { useParams } from "next/navigation";
+import { useBrandSlug } from "@/lib/hooks/use-brand-slug";
 
 interface RulesSecondaryNavProps {
   category: "tone" | "grammar" | "numbers" | "terminology";
-  brandId: string;
 }
 
-export function RulesSecondaryNav({ category, brandId: _brandId }: RulesSecondaryNavProps) {
-  const params = useParams();
-  const brandId = (params.brandId as string) || _brandId;
+export function RulesSecondaryNav({ category }: RulesSecondaryNavProps) {
+  const brandSlug = useBrandSlug();
   
   const rules = getRuleNavForCategory(category);
-  const basePath = `/brands/${brandId}/rules/${category}`;
+  const basePath = `/brands/${brandSlug}/rules/${category}`;
 
   return (
     <nav className="pr-6 py-8">

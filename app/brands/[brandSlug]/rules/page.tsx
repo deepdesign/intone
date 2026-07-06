@@ -16,7 +16,7 @@ import { useParams, useRouter } from "next/navigation";
 export default function BrandRulesPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   
   // Get rule definitions from static TypeScript (instant, no queries!)
   const [toneDefs, grammarDefs, numbersDefs] = [

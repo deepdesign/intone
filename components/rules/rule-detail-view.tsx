@@ -17,7 +17,7 @@ interface RuleDetailViewProps {
 
 export function RuleDetailView({ ruleKey }: RuleDetailViewProps) {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [rule, setRule] = useState<Rule | null>(null);
   const [ruleDefinition, setRuleDefinition] = useState<RuleDefinition | null>(null);
   const [loading, setLoading] = useState(true);

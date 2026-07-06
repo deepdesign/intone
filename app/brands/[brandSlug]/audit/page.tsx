@@ -13,7 +13,7 @@ import { AuditIssuesList } from "@/components/audit/audit-issues-list";
 
 export default function AuditPage() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [activeTab, setActiveTab] = useState<"url" | "upload" | "link">("url");
   const [url, setUrl] = useState("");
   const [fileLink, setFileLink] = useState("");

@@ -31,7 +31,7 @@ const STEP_COMPONENTS: Record<string, React.ComponentType<any>> = {
 export default function ToneOnboardingPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [currentStep, setCurrentStep] = useState("locale");
   const [progress, setProgress] = useState(0);
   const [values, setValues] = useState<Record<string, any>>({});

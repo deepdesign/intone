@@ -168,7 +168,7 @@ const DEFAULT_FORBIDDEN: Omit<ForbiddenWord, "id">[] = [
 
 export function ForbiddenWords() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [words, setWords] = useState<ForbiddenWord[]>([]);
   const [selectedWord, setSelectedWord] = useState<ForbiddenWord | null>(null);
   const [searchQuery, setSearchQuery] = useState("");

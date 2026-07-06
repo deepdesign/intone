@@ -36,7 +36,7 @@ interface AuditIssueDetailProps {
 
 export function AuditIssueDetail({ issue, onClose, onStatusChange }: AuditIssueDetailProps) {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [copied, setCopied] = useState(false);
 
   const copyToClipboard = (text: string) => {

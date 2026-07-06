@@ -27,7 +27,7 @@ let brandsCacheTimestamp: number = 0;
 export function BrandSelector() {
   const params = useParams();
   const router = useRouter();
-  const currentBrandId = params?.brandId as string | undefined;
+  const currentBrandId = params?.brandSlug as string | undefined;
   const [brands, setBrands] = useState<Brand[]>([]);
   const [loading, setLoading] = useState(false); // Start as false - use cache first
   const [storedBrandId, setStoredBrandId] = useState<string | null>(null);

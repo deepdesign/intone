@@ -7,7 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 export default function TonePage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
 
   useEffect(() => {
     router.replace(`/brands/${brandId}/rules/tone/settings`);

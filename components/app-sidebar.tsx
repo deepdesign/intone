@@ -47,7 +47,7 @@ interface NavItem {
 export function AppSidebar() {
   const pathname = usePathname();
   const params = useParams();
-  const urlBrandId = params?.brandId as string;
+  const urlBrandId = params?.brandSlug as string;
   
   // Get stored brand from localStorage if no brandId in URL (e.g., on Dashboard)
   const [storedBrandId, setStoredBrandId] = React.useState<string | null>(null);

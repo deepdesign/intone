@@ -15,7 +15,7 @@ import { Save, Loader2 } from "lucide-react";
 export default function NewSnippetPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [snippetName, setSnippetName] = useState("");
   const [snippetSlug, setSnippetSlug] = useState("");
   const [variantName, setVariantName] = useState("");

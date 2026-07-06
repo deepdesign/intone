@@ -11,7 +11,7 @@ import { RuleDetailClient } from "@/components/rules/rule-detail-client";
 export default function NumbersRulePage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const slug = params.slug as string;
 
   const [userValue, setUserValue] = useState<any>(undefined);

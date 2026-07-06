@@ -12,7 +12,7 @@ export default function NumbersRulesLayout({
   return (
     <div className="flex h-full">
       <div className="w-64 border-r overflow-y-auto">
-        <RulesSecondaryNav category="numbers" brandId={""} />
+        <RulesSecondaryNav category="numbers" />
       </div>
       <div className="flex-1 overflow-y-auto">
         {children}

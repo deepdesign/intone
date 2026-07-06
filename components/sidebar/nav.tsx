@@ -25,7 +25,7 @@ interface NavItem {
 export function SidebarNav() {
   const pathname = usePathname();
   const params = useParams();
-  const brandId = params?.brandId as string;
+  const brandId = params?.brandSlug as string;
 
   const navItems: NavItem[] = [
     {

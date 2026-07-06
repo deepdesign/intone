@@ -32,7 +32,7 @@ export default function AssetsLayout({
 }) {
   const params = useParams();
   const pathname = usePathname();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
 
   const [colors, setColors] = useState<BrandColor[]>([]);
   const [fonts, setFonts] = useState<BrandFont[]>([]);

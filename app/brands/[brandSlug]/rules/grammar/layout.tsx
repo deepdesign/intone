@@ -12,7 +12,7 @@ export default function GrammarRulesLayout({
   return (
     <div className="flex h-full">
       <div className="w-64 border-r overflow-y-auto">
-        <RulesSecondaryNav category="grammar" brandId={""} />
+        <RulesSecondaryNav category="grammar" />
       </div>
       <div className="flex-1 overflow-y-auto">
         {children}

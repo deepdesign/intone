@@ -10,7 +10,7 @@ type AssetType = "colors" | "fonts" | "logos";
 export default function NewAssetPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const type = params.type as AssetType;
 
   const handleSave = () => {

@@ -33,7 +33,7 @@ export function RuleDetailClient({
   onStatusChange,
 }: RuleDetailClientProps) {
   const params = useParams();
-  const currentBrandId = brandId || (params.brandId as string);
+  const currentBrandId = brandId || (params.brandSlug as string);
   const currentValue = userValue !== undefined ? userValue : definition.defaultValue;
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);

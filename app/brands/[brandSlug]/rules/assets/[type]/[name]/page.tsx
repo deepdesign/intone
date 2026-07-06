@@ -52,7 +52,7 @@ interface BrandLogo {
 export default function AssetDetailPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const type = params.type as AssetType;
   const name = decodeURIComponent(params.name as string);
 

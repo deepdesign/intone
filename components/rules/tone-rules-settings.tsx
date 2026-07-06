@@ -14,7 +14,7 @@ import { Rule, RuleStatus, RuleSeverity, EnforcementLevel } from "@/lib/rules/ty
 export function ToneRulesSettings() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [rules, setRules] = useState<Rule[]>([]);
   const [loading, setLoading] = useState(true);
 

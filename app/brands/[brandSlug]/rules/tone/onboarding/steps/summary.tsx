@@ -18,7 +18,7 @@ interface Props {
 export default function SummaryStep({ initialValues, onNext, onBack, loading }: Props) {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [testInput, setTestInput] = useState("");
   const [testOutput, setTestOutput] = useState("");
 

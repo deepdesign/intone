@@ -8,7 +8,7 @@ import { getRuleNavForCategory } from "@/lib/rules/navigation";
 export default function GrammarRulesPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
 
   useEffect(() => {
     const rules = getRuleNavForCategory("grammar");

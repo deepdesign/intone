@@ -24,7 +24,7 @@ interface Snippet {
 export default function AssetsPage() {
   const params = useParams();
   const router = useRouter();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [loading, setLoading] = useState(false); // Start as false - don't block render
 

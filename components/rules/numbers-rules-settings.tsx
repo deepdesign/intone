@@ -25,7 +25,7 @@ interface RuleInstance {
 
 export function NumbersRulesSettings() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [rules, setRules] = useState<RuleInstance[]>([]);
   const [loading, setLoading] = useState(true);
 

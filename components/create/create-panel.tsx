@@ -35,7 +35,7 @@ interface RewriteResponse {
 
 export function CreatePanel() {
   const params = useParams();
-  const brandId = params.brandId as string;
+  const brandId = params.brandSlug as string;
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   // Mode: rewrite, generate, shorten, or expand
