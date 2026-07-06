@@ -17,7 +17,8 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { signOut, useSession } from "next-auth/react";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useBrandSlug } from "@/lib/hooks/use-brand-slug";
 
 interface Brand {
   id: string;
@@ -29,51 +30,26 @@ interface Brand {
 const brandCache = new Map<string, { brand: Brand; timestamp: number }>();
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
-const SELECTED_BRAND_KEY = "selectedBrandId";
-
 export function SiteHeader() {
   const router = useRouter();
-  const params = useParams();
   const { data: session } = useSession();
   const [searchQuery, setSearchQuery] = React.useState("");
   const [currentBrand, setCurrentBrand] = React.useState<Brand | null>(null);
-  const [loadingBrand, setLoadingBrand] = React.useState(false);
-  
-  const urlBrandId = params?.brandSlug as string | undefined;
-  // Get stored brand from localStorage if no brandId in URL (e.g., on Dashboard)
-  const [storedBrandId, setStoredBrandId] = React.useState<string | null>(null);
-  
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem(SELECTED_BRAND_KEY);
-      setStoredBrandId(stored);
-    }
-  }, [urlBrandId]); // Re-check when URL brandId changes
-  
-  // Use URL brandId first, fall back to stored brandId
-  const currentBrandId = urlBrandId || storedBrandId || undefined;
+  const brandSlug = useBrandSlug();
 
-  // Fetch current brand when brandId changes (with caching, non-blocking)
   React.useEffect(() => {
-    if (!currentBrandId) {
+    if (!brandSlug) {
       setCurrentBrand(null);
-      setLoadingBrand(false);
       return;
     }
 
-    // Check cache first (instant)
-    const cached = brandCache.get(currentBrandId);
+    const cached = brandCache.get(brandSlug);
     if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
       setCurrentBrand(cached.brand);
-      setLoadingBrand(false);
-      return; // Use cache, don't fetch
+      return;
     }
 
-    // Don't show loading - fetch in background (non-blocking)
-    setLoadingBrand(false);
-    
-    // Fetch in background (doesn't block rendering)
-    fetch(`/api/brands/${currentBrandId}`, {
+    fetch(`/api/brands/${brandSlug}`, {
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
@@ -92,14 +68,13 @@ export function SiteHeader() {
           slug: data.slug,
         };
         // Update cache
-        brandCache.set(currentBrandId, { brand, timestamp: Date.now() });
+        brandCache.set(brandSlug, { brand, timestamp: Date.now() });
         setCurrentBrand(brand);
       })
-      .catch((error) => {
-        // Silently fail - don't log or show error
+      .catch(() => {
         setCurrentBrand(null);
       });
-  }, [currentBrandId]);
+  }, [brandSlug]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,7 +118,7 @@ export function SiteHeader() {
       <Separator orientation="vertical" className="mr-2 h-4" />
       
       {/* Brand Logo and Name - Always show when brand is active */}
-      {currentBrandId ? (
+      {brandSlug ? (
         currentBrand ? (
           <div className="flex items-center gap-2 min-w-0">
             {/* Brand Logo Placeholder */}

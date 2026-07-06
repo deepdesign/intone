@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useBrandSlug } from "@/lib/hooks/use-brand-slug";
+import { brandPath } from "@/lib/brand-slug";
 import {
   LayoutDashboard,
   BookOpen,
   FileText,
   Settings,
   Languages,
-  Image,
   Sparkles,
   CheckCircle2,
   Plug,
@@ -24,8 +25,7 @@ interface NavItem {
 
 export function SidebarNav() {
   const pathname = usePathname();
-  const params = useParams();
-  const brandId = params?.brandSlug as string;
+  const brandSlug = useBrandSlug();
 
   const navItems: NavItem[] = [
     {
@@ -35,43 +35,43 @@ export function SidebarNav() {
     },
     {
       title: "Brand rules",
-      href: brandId ? `/brands/${brandId}/rules/tone/settings` : "#",
+      href: brandPath(brandSlug, "/rules/tone/settings"),
       icon: BookOpen,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Tone of voice",
-      href: brandId ? `/brands/${brandId}/rules/tone/settings` : "#",
+      href: brandPath(brandSlug, "/rules/tone/settings"),
       icon: Sparkles,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Grammar & punctuation",
-      href: brandId ? `/brands/${brandId}/rules/grammar` : "#",
+      href: brandPath(brandSlug, "/rules/grammar"),
       icon: Languages,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Terminology",
-      href: brandId ? `/brands/${brandId}/rules/terminology` : "#",
+      href: brandPath(brandSlug, "/rules/terminology"),
       icon: FileText,
       disabled: true,
     },
     {
       title: "Tone linting",
-      href: brandId ? `/brands/${brandId}/editor` : "#",
+      href: brandPath(brandSlug, "/editor"),
       icon: CheckCircle2,
       disabled: true,
     },
     {
       title: "Review and approval",
-      href: brandId ? `/brands/${brandId}/review` : "#",
+      href: brandPath(brandSlug, "/review"),
       icon: CheckCircle2,
       disabled: true,
     },
     {
       title: "Integrations",
-      href: brandId ? `/brands/${brandId}/integrations` : "#",
+      href: brandPath(brandSlug, "/integrations"),
       icon: Plug,
       disabled: true,
     },

@@ -150,7 +150,7 @@ export default function OrgOnboardingPage() {
         if (brandResponse.ok) {
           const brand = await brandResponse.json();
           // Redirect to brand tone onboarding
-          router.push(`/brands/${brand.id}/rules/tone/onboarding`);
+          router.push(`/brands/${brand.slug}/rules/tone/onboarding`);
           return;
         }
       }

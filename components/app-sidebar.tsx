@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname, useParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   BookOpen,
@@ -36,6 +36,8 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { BrandSelector } from "@/components/sidebar/brand-selector";
+import { useBrandSlug } from "@/lib/hooks/use-brand-slug";
+import { brandPath } from "@/lib/brand-slug";
 
 interface NavItem {
   title: string;
@@ -46,21 +48,7 @@ interface NavItem {
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const params = useParams();
-  const urlBrandId = params?.brandSlug as string;
-  
-  // Get stored brand from localStorage if no brandId in URL (e.g., on Dashboard)
-  const [storedBrandId, setStoredBrandId] = React.useState<string | null>(null);
-  
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("selectedBrandId");
-      setStoredBrandId(stored);
-    }
-  }, [urlBrandId]); // Re-check when URL brandId changes
-  
-  // Use URL brandId first, fall back to stored brandId
-  const brandId = urlBrandId || storedBrandId || undefined;
+  const brandSlug = useBrandSlug();
 
   const mainNav: NavItem[] = [
     {
@@ -70,84 +58,84 @@ export function AppSidebar() {
     },
     {
       title: "Create",
-      href: brandId ? `/brands/${brandId}/create` : "#",
+      href: brandPath(brandSlug, "/create"),
       icon: PenTool,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Audit",
-      href: brandId ? `/brands/${brandId}/audit` : "#",
+      href: brandPath(brandSlug, "/audit"),
       icon: FileCheck,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Snippets",
-      href: brandId ? `/brands/${brandId}/assets` : "#",
+      href: brandPath(brandSlug, "/assets"),
       icon: FolderOpen,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Assets",
-      href: brandId ? `/brands/${brandId}/rules/assets` : "#",
+      href: brandPath(brandSlug, "/rules/assets"),
       icon: Image,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Repository",
-      href: brandId ? `/brands/${brandId}/repository` : "#",
+      href: brandPath(brandSlug, "/repository"),
       icon: Database,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
   ];
 
   const rulesNav: NavItem[] = [
     {
       title: "Overview",
-      href: brandId ? `/brands/${brandId}/rules` : "#",
+      href: brandPath(brandSlug, "/rules"),
       icon: BookOpen,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Tone of voice",
-      href: brandId ? `/brands/${brandId}/rules/tone` : "#",
+      href: brandPath(brandSlug, "/rules/tone"),
       icon: Sparkles,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Grammar & punctuation",
-      href: brandId ? `/brands/${brandId}/rules/grammar` : "#",
+      href: brandPath(brandSlug, "/rules/grammar"),
       icon: Languages,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Numbers & values",
-      href: brandId ? `/brands/${brandId}/rules/numbers` : "#",
+      href: brandPath(brandSlug, "/rules/numbers"),
       icon: Languages,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Terminology",
-      href: brandId ? `/brands/${brandId}/rules/terminology` : "#",
+      href: brandPath(brandSlug, "/rules/terminology"),
       icon: FileText,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Accessibility & inclusivity",
-      href: brandId ? `/brands/${brandId}/rules/accessibility` : "#",
+      href: brandPath(brandSlug, "/rules/accessibility"),
       icon: Accessibility,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Custom rules",
-      href: brandId ? `/brands/${brandId}/rules/custom` : "#",
+      href: brandPath(brandSlug, "/rules/custom"),
       icon: Plus,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Learn",
-      href: brandId ? `/brands/${brandId}/rules/learn` : "#",
+      href: brandPath(brandSlug, "/rules/learn"),
       icon: GraduationCap,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
   ];
 
@@ -155,15 +143,15 @@ export function AppSidebar() {
   const otherNav: NavItem[] = [
     {
       title: "Reviews",
-      href: brandId ? `/brands/${brandId}/reviews` : "#",
+      href: brandPath(brandSlug, "/reviews"),
       icon: Star,
       disabled: true,
     },
     {
       title: "Plugins",
-      href: brandId ? `/brands/${brandId}/plugins/integrations` : "#",
+      href: brandPath(brandSlug, "/plugins/integrations"),
       icon: Plug,
-      disabled: !brandId,
+      disabled: !brandSlug,
     },
     {
       title: "Settings",

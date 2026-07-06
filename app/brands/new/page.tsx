@@ -115,7 +115,7 @@ export default function NewBrandPage() {
       }
 
       const brand = await response.json();
-      router.push(`/brands/${brand.id}/rules/tone/onboarding`);
+      router.push(`/brands/${brand.slug}/rules/tone/onboarding`);
     } catch (error) {
       console.error("Error creating brand:", error);
       alert(error instanceof Error ? error.message : "Failed to create brand");

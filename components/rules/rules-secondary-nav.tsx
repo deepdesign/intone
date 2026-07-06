@@ -12,6 +12,14 @@ interface RulesSecondaryNavProps {
 
 export function RulesSecondaryNav({ category }: RulesSecondaryNavProps) {
   const brandSlug = useBrandSlug();
+
+  if (!brandSlug) {
+    return (
+      <nav className="pr-6 py-8">
+        <p className="text-sm text-muted-foreground px-2">Select a brand to view rules.</p>
+      </nav>
+    );
+  }
   
   const rules = getRuleNavForCategory(category);
   const basePath = `/brands/${brandSlug}/rules/${category}`;
