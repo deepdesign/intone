@@ -13,6 +13,19 @@ export default function LoginPage() {
   const [isClearing, setIsClearing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const errorMessages: Record<string, string> = {
+    Configuration:
+      "Server auth is misconfigured. In Hostinger, set AUTH_URL, AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and DATABASE_URL.",
+    OAuthCallback:
+      "Google sign-in callback failed. Check the redirect URI in Google Cloud Console and that DATABASE_URL is set on the server.",
+    AccessDenied:
+      "Access denied. If the Google app is in Testing mode, add your email as a test user in Google Cloud Console.",
+    OAuthAccountNotLinked:
+      "This Google account is not linked. Try signing in with the account you used originally, or contact support.",
+    Verification:
+      "Email verification failed. Try again or use a different sign-in method.",
+  };
+
   // Check for error in URL params
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -20,7 +33,7 @@ export default function LoginPage() {
     const invalidSession = params.get("invalid_session");
     
     if (errorParam) {
-      setError(errorParam);
+      setError(errorMessages[errorParam] ?? `Authentication error: ${errorParam}`);
       console.error("NextAuth error:", errorParam);
     } else if (invalidSession) {
       setError("Your session is invalid. Please sign in again with Google to create your account link.");
@@ -142,13 +155,9 @@ export default function LoginPage() {
           {error && (
             <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-4">
               <p className="text-sm font-medium text-destructive mb-2">
-                Authentication error: {error}
+                Sign-in failed
               </p>
-              <p className="text-xs text-destructive/80 mb-2">
-                {error === "Configuration" 
-                  ? "There's a configuration issue with authentication. Please check server logs for details."
-                  : "An error occurred during authentication. Please try again."}
-              </p>
+              <p className="text-xs text-destructive/80">{error}</p>
             </div>
           )}
           {session && (

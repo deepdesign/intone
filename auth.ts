@@ -119,24 +119,29 @@ function createAdapter() {
 
 // Validate required environment variables at runtime; skip throwing during Next.js build
 // so build can complete (Hostinger build has no .env; runtime does).
+// Do not throw at module load — missing vars would crash the entire app (503 on Hostinger).
 const isBuild = typeof process.env.NEXT_PHASE !== "undefined" && process.env.NEXT_PHASE === "phase-production-build";
 if (!isBuild) {
   console.log("Validating NextAuth configuration...");
   if (!process.env.GOOGLE_CLIENT_ID) {
-    console.error("ERROR: GOOGLE_CLIENT_ID is not set");
-    throw new Error("GOOGLE_CLIENT_ID is not set");
+    console.error("ERROR: GOOGLE_CLIENT_ID is not set — Google sign-in will fail");
   }
   if (!process.env.GOOGLE_CLIENT_SECRET) {
-    console.error("ERROR: GOOGLE_CLIENT_SECRET is not set");
-    throw new Error("GOOGLE_CLIENT_SECRET is not set");
+    console.error("ERROR: GOOGLE_CLIENT_SECRET is not set — Google sign-in will fail");
   }
   if (!process.env.AUTH_SECRET && !process.env.NEXTAUTH_SECRET) {
-    console.error("ERROR: AUTH_SECRET or NEXTAUTH_SECRET must be set");
-    throw new Error("AUTH_SECRET or NEXTAUTH_SECRET must be set");
+    console.error("ERROR: AUTH_SECRET or NEXTAUTH_SECRET must be set — sessions will fail");
   }
-  console.log("Environment variables validated successfully");
+  if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && (process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET)) {
+    console.log("Environment variables validated successfully");
+  }
 }
 const authSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || (isBuild ? "build-placeholder-secret" : undefined);
+const authUrl = process.env.AUTH_URL || process.env.NEXTAUTH_URL;
+
+if (!isBuild && process.env.NODE_ENV === "production" && !authUrl) {
+  console.error("WARNING: AUTH_URL or NEXTAUTH_URL is not set — Google OAuth will fail in production.");
+}
 
 console.log("Initializing NextAuth...");
 let adapter;
@@ -155,8 +160,9 @@ try {
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: adapter,
   secret: authSecret ?? "build-placeholder-secret",
-  trustHost: true, // Required for NextAuth v5 in development
-  basePath: "/api/auth", // Explicit base path for auth routes
+  trustHost: true,
+  basePath: "/api/auth",
+  ...(authUrl ? { url: authUrl } : {}),
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID || (isBuild ? "build-placeholder" : ""),

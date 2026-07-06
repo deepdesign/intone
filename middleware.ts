@@ -5,10 +5,20 @@ import type { NextRequest } from "next/server";
 // Auth checks happen client-side or in API routes (Node.js runtime)
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  
+
+  // Send Auth.js error page to login with a readable message
+  if (pathname === "/api/auth/error") {
+    const error = req.nextUrl.searchParams.get("error") ?? "unknown";
+    const loginUrl = new URL("/login", req.url);
+    loginUrl.searchParams.set("error", error);
+    return NextResponse.redirect(loginUrl);
+  }
+
   // Public routes - always allow access
   const publicRoutes = ["/", "/login", "/signup", "/pricing"];
-  const isPublicRoute = publicRoutes.some((route) => pathname === route || pathname.startsWith("/api/auth"));
+  const isPublicRoute =
+    publicRoutes.some((route) => pathname === route || pathname.startsWith(route + "/")) ||
+    pathname.startsWith("/api/auth");
   
   // Always allow public routes to proceed immediately
   if (isPublicRoute) {
